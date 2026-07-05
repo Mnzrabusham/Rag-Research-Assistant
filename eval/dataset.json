@@ -1,0 +1,90 @@
+{
+  "description": "Labeled eval set for eval/sample_doc.txt. Evidence is matched by substring (not chunk id) so the dataset survives changes to chunking parameters. Keep evidence strings short and within one sentence.",
+  "items": [
+    {
+      "question": "How much is the home office stipend?",
+      "evidence": ["home office stipend of 400 dollars"],
+      "answer_keywords": ["400"]
+    },
+    {
+      "question": "What are the core collaboration hours?",
+      "evidence": ["Core collaboration hours are 10:00 to 15:00"],
+      "answer_keywords": ["10:00", "15:00"]
+    },
+    {
+      "question": "How far in advance must I tell HR about working from another country?",
+      "evidence": ["notify Human Resources at least 30 days in advance"],
+      "answer_keywords": ["30 days"]
+    },
+    {
+      "question": "What is the 401k match?",
+      "evidence": ["matches 401(k) contributions up to 4 percent"],
+      "answer_keywords": ["4 percent"]
+    },
+    {
+      "question": "How big is the annual learning budget?",
+      "evidence": ["annual learning budget of 1,200 dollars"],
+      "answer_keywords": ["1,200"]
+    },
+    {
+      "question": "How many vacation days can I carry over into next year?",
+      "evidence": ["Up to 5 unused vacation days may be carried"],
+      "answer_keywords": ["5"]
+    },
+    {
+      "question": "How long is parental leave for primary caregivers?",
+      "evidence": ["16 weeks at full pay for primary caregivers"],
+      "answer_keywords": ["16 weeks"]
+    },
+    {
+      "question": "How often are company laptops replaced?",
+      "evidence": ["laptops are refreshed every 36 months"],
+      "answer_keywords": ["36 months"]
+    },
+    {
+      "question": "What percentage of dependent health insurance premiums does the company pay?",
+      "evidence": ["75 percent for dependents"],
+      "answer_keywords": ["75"]
+    },
+    {
+      "question": "What is the monthly internet reimbursement for remote employees?",
+      "evidence": ["reimbursed at a flat rate of 50 dollars per month"],
+      "answer_keywords": ["50"]
+    },
+    {
+      "question": "How much extra do on-call engineers get paid?",
+      "evidence": ["additional 300 dollars per on-call week"],
+      "answer_keywords": ["300"]
+    },
+    {
+      "question": "What is the referral bonus for engineering roles?",
+      "evidence": ["2,500 dollars for engineering roles"],
+      "answer_keywords": ["2,500"]
+    },
+    {
+      "question": "How much time off do employees get each year?",
+      "evidence": ["accrue 20 days of paid vacation per year"],
+      "answer_keywords": ["20"]
+    },
+    {
+      "question": "Does the company help pay for my monthly wifi bill?",
+      "evidence": ["reimbursed at a flat rate of 50 dollars per month"],
+      "answer_keywords": ["50"]
+    },
+    {
+      "question": "How long do new parents get to stay home with their baby?",
+      "evidence": ["16 weeks at full pay for primary caregivers"],
+      "answer_keywords": ["16"]
+    },
+    {
+      "question": "What is the company's policy on unlimited PTO?",
+      "evidence": [],
+      "expect_no_answer": true
+    },
+    {
+      "question": "Does the company offer stock options to new hires?",
+      "evidence": [],
+      "expect_no_answer": true
+    }
+  ]
+}

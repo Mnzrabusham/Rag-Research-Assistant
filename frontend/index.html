@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RAG Document Q&A</title>
+<style>
+  :root{color-scheme:light;}
+  body{font-family:-apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1a1a1a;background:#fff;}
+  h1{font-size:20px;}
+  textarea{width:100%;height:160px;font-family:monospace;font-size:13px;padding:8px;box-sizing:border-box;}
+  input[type=text]{width:70%;padding:8px;font-size:14px;}
+  button{padding:8px 14px;font-size:14px;cursor:pointer;}
+  .answer{margin-top:16px;padding:12px;background:#f5f5f5;border-radius:6px;line-height:1.5;white-space:pre-wrap;}
+  .citations{margin-top:10px;font-size:12px;color:#555;}
+  .citations div{margin-bottom:4px;}
+  .error{margin-top:16px;padding:12px;background:#fdecea;border-radius:6px;color:#b3261e;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;vertical-align:middle;}
+  .badge.grounded{background:#e6f4ea;color:#137333;}
+  .badge.ungrounded{background:#fef7e0;color:#b06000;}
+  #health{font-size:12px;}
+  #health.up{color:#137333;}
+  #health.down{color:#b3261e;}
+  small{color:#888;}
+  fieldset{border:1px solid #ddd;border-radius:6px;margin-bottom:12px;}
+  legend{font-size:13px;color:#555;padding:0 6px;}
+</style>
+</head>
+<body>
+  <h1>RAG Document Q&amp;A — API client</h1>
+  <p><small>Points at a local FastAPI backend (default: http://localhost:8000). Start the backend first — see README.</small>
+     <span id="health">checking backend…</span></p>
+
+  <p>1. Index a document — paste text or upload a file:</p>
+  <fieldset>
+    <legend>Paste text</legend>
+    <textarea id="docText" placeholder="Paste document text..."></textarea><br><br>
+    <button onclick="ingest()">Index document</button>
+  </fieldset>
+  <fieldset>
+    <legend>Or upload a file (.pdf, .txt, .md)</legend>
+    <input type="file" id="docFile" accept=".pdf,.txt,.md">
+    <button onclick="ingestFile()">Upload &amp; index</button>
+  </fieldset>
+  <span id="ingestStatus"></span>
+
+  <p>2. Ask a question:</p>
+  <input type="text" id="question" placeholder="Ask a question about the document...">
+  <button onclick="ask()">Ask</button>
+
+  <div id="result"></div>
+
+<script>
+  // Same-origin when served by the backend itself; localhost fallback
+  // when this file is opened directly from disk.
+  const API_BASE = location.protocol.startsWith('http') ? location.origin : "http://localhost:8000";
+  const docId = "frontend-doc";
+
+  // All model/user content is inserted via textContent — never innerHTML —
+  // because answers and citations are untrusted output.
+  function el(tag, className, text){
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  async function checkHealth(){
+    const health = document.getElementById('health');
+    try {
+      const res = await fetch(`${API_BASE}/health`);
+      health.textContent = res.ok ? 'backend: connected' : 'backend: error';
+      health.className = res.ok ? 'up' : 'down';
+    } catch {
+      health.textContent = 'backend: unreachable — is uvicorn running?';
+      health.className = 'down';
+    }
+  }
+  checkHealth();
+
+  function showIngestResult(res, data){
+    document.getElementById('ingestStatus').textContent =
+      res.ok ? ` Indexed ${data.chunk_count} chunks.` : ` Error: ${data.detail}`;
+  }
+
+  async function ingest(){
+    const text = document.getElementById('docText').value;
+    try {
+      const res = await fetch(`${API_BASE}/ingest`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({doc_id: docId, text})
+      });
+      showIngestResult(res, await res.json());
+    } catch (e) {
+      document.getElementById('ingestStatus').textContent = ` Request failed: ${e.message}`;
+    }
+  }
+
+  async function ingestFile(){
+    const input = document.getElementById('docFile');
+    if (!input.files.length) {
+      document.getElementById('ingestStatus').textContent = ' Choose a file first.';
+      return;
+    }
+    const form = new FormData();
+    form.append('doc_id', docId);
+    form.append('file', input.files[0]);
+    try {
+      const res = await fetch(`${API_BASE}/ingest/file`, {method: 'POST', body: form});
+      showIngestResult(res, await res.json());
+    } catch (e) {
+      document.getElementById('ingestStatus').textContent = ` Request failed: ${e.message}`;
+    }
+  }
+
+  async function ask(){
+    const question = document.getElementById('question').value;
+    const result = document.getElementById('result');
+    result.replaceChildren();
+    let res, data;
+    try {
+      res = await fetch(`${API_BASE}/ask`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({doc_id: docId, question, top_k: 3})
+      });
+      data = await res.json();
+    } catch (e) {
+      result.appendChild(el('div', 'error', `Request failed: ${e.message}`));
+      return;
+    }
+    if (!res.ok) {
+      result.appendChild(el('div', 'error', `Error ${res.status}: ${data.detail}`));
+      return;
+    }
+
+    const answer = el('div', 'answer', data.answer);
+    const badge = el('span', data.grounded ? 'badge grounded' : 'badge ungrounded',
+                     data.grounded ? 'grounded' : 'not grounded');
+    answer.prepend(badge, document.createTextNode(' '));
+    result.appendChild(answer);
+
+    const citations = el('div', 'citations');
+    citations.appendChild(el('strong', '', 'Retrieved evidence:'));
+    for (const c of data.citations || []) {
+      citations.appendChild(el('div', '', `[${c.chunk_id}] (score ${c.score.toFixed(3)}) ${c.text}`));
+    }
+    result.appendChild(citations);
+  }
+</script>
+</body>
+</html>

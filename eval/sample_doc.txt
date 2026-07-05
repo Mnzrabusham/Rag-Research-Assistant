@@ -1,0 +1,31 @@
+Northwind Robotics — Employee Handbook (Remote Work & Benefits Extract)
+
+Remote employees receive a one-time home office stipend of 400 dollars, paid in the first payroll cycle after their start date. The stipend covers desks, chairs, monitors, and other ergonomic equipment. Receipts must be submitted within 60 days of purchase.
+
+Core collaboration hours are 10:00 to 15:00 in each employee's local time zone. Outside core hours, employees may arrange their schedule freely, provided weekly output commitments are met and standing team meetings are attended.
+
+Employees planning to work from another country for more than 30 consecutive days must notify Human Resources at least 30 days in advance. Tax and employment-law review can take up to three weeks, so earlier notice is strongly encouraged.
+
+The company matches 401(k) contributions up to 4 percent of base salary. Matching contributions vest immediately. Enrollment changes can be made during the annual open-enrollment window in November or after a qualifying life event.
+
+Every employee receives an annual learning budget of 1,200 dollars. The budget may be spent on courses, books, conferences, or professional certifications. Unused budget does not roll over to the following year.
+
+Full-time employees accrue 20 days of paid vacation per year, plus 10 company holidays. Vacation accrual is prorated for mid-year hires. Up to 5 unused vacation days may be carried into the first quarter of the next year.
+
+Parental leave is 16 weeks at full pay for primary caregivers and 6 weeks for secondary caregivers. Leave may be split into two blocks within the first year after birth or adoption.
+
+Company laptops are refreshed every 36 months. Employees may choose between a standard build and a developer build at refresh time. Old hardware must be returned within 14 days of receiving the replacement.
+
+Health insurance premiums for the base plan are covered at 100 percent for employees and 75 percent for dependents. Two buy-up plans are available; the premium difference is deducted pre-tax from payroll.
+
+All expense reports must be filed through the Concur portal within 30 days of the expense date. Reports filed late require written approval from a department director before reimbursement.
+
+Internet costs for remote employees are reimbursed at a flat rate of 50 dollars per month. The reimbursement is processed automatically with payroll and does not require receipts.
+
+On-call engineers receive an additional 300 dollars per on-call week. On-call rotations may not exceed one week in every four for any individual engineer.
+
+Referral bonuses are 2,500 dollars for engineering roles and 1,000 dollars for all other roles, paid after the referred employee completes 90 days. There is no cap on the number of referrals.
+
+The quarterly wellness benefit of 150 dollars covers gym memberships, fitness classes, mental-health apps, and massage therapy. Claims are submitted through the benefits portal with proof of payment.
+
+Performance reviews run twice a year, in April and October. Compensation adjustments resulting from a review take effect the first payroll of the following quarter.
