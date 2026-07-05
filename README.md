@@ -1,6 +1,6 @@
 # RAG Document Q&A
 
-![CI](https://github.com/Mnzrabusham/rag-doc-assistant/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Mnzrabusham/rag-research-assistant/actions/workflows/ci.yml/badge.svg)
 
 FastAPI service for question answering over uploaded documents. Answers
 are generated only from retrieved chunks and include inline citations
